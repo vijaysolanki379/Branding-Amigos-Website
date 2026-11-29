@@ -31,10 +31,10 @@ const BUDGETS = [
 ];
 
 const FIELD =
-  "mt-2 w-full rounded-lg border border-white/10 bg-[#080B25] px-4 py-3 text-sm text-white placeholder:text-[#737B9C] outline-none transition focus:border-[#FF5A36] focus:ring-2 focus:ring-[#FF5A36]/20";
+  "mt-1.5 w-full rounded-lg border border-white/10 bg-[#080B25] px-3.5 py-2.5 text-sm text-white placeholder:text-[#737B9C] outline-none transition focus:border-[#FF5A36] focus:ring-2 focus:ring-[#FF5A36]/20";
 
 const LABEL =
-  "block text-[11px] font-medium uppercase tracking-[0.18em] text-[#AAB1CB]";
+  "block text-[10px] font-medium uppercase tracking-[0.16em] text-[#AAB1CB]";
 
 export default function ContactUs() {
   const page = usePageContent("contact");
@@ -132,7 +132,10 @@ export default function ContactUs() {
 
   return (
     <PageShell>
-      <div data-testid="contact-page" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div
+        data-testid="contact-page"
+        className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
+      >
         <div className="max-w-3xl">
           <p className="font-mono text-xs font-medium uppercase tracking-[0.28em] text-[#8B93B8]">
             <span className="text-[#FF5A36]">[</span>{" "}
@@ -152,13 +155,16 @@ export default function ContactUs() {
           </p>
         </div>
 
-        <div className="mt-14 grid items-start gap-10 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-5">
-            <div className="flex h-[104px] items-center rounded-2xl bg-[#10134A] px-8">
+        <div className="mt-14 grid items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
+
+          {/* LEFT SIDE */}
+          <div className="flex h-full flex-col justify-between gap-3 lg:col-span-5">
+
+            <div className="flex h-[88px] items-center rounded-2xl bg-[#10134A] px-7">
               <img
                 src="/branding-amigos-logo-transparent.png"
                 alt="Branding Amigos"
-                className="h-auto w-[190px] object-contain"
+                className="h-auto w-[175px] object-contain"
                 width="190"
                 height="86"
               />
@@ -168,15 +174,16 @@ export default function ContactUs() {
               const Icon = item.icon;
 
               const content = (
-                <div className="flex items-start gap-4 rounded-2xl border border-[#E2E8F0] bg-white p-6 transition-colors hover:border-[#3535D6]/40">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#10134A] text-white">
+                <div className="flex items-center gap-4 rounded-2xl border border-[#E2E8F0] bg-white p-4 transition-colors hover:border-[#3535D6]/40">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#10134A] text-white">
                     <Icon className="h-5 w-5" aria-hidden />
                   </span>
-                  <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#94A3B8]">
+
+                  <div className="min-w-0">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#94A3B8]">
                       {item.label}
                     </p>
-                    <p className="mt-1.5 text-sm font-medium text-[#0A0D2C]">
+                    <p className="mt-1 text-sm font-medium text-[#0A0D2C]">
                       {item.value}
                     </p>
                   </div>
@@ -184,7 +191,12 @@ export default function ContactUs() {
               );
 
               return item.href ? (
-                <a key={item.label} href={item.href} data-testid={item.testId} className="block">
+                <a
+                  key={item.label}
+                  href={item.href}
+                  data-testid={item.testId}
+                  className="block"
+                >
                   {content}
                 </a>
               ) : (
@@ -199,125 +211,209 @@ export default function ContactUs() {
               target="_blank"
               rel="noopener noreferrer"
               data-testid="contact-page-whatsapp"
-              className="flex items-center justify-between gap-4 rounded-2xl bg-[#25D366] p-6 text-white transition-transform duration-200 hover:-translate-y-0.5"
+              className="flex items-center justify-between gap-4 rounded-2xl bg-[#25D366] p-5 text-white transition-transform duration-200 hover:-translate-y-0.5"
             >
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/80">
+                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/80">
                   Fastest response
                 </p>
-                <p className="mt-1.5 text-sm font-semibold">
+                <p className="mt-1 text-sm font-semibold">
                   Chat with us on WhatsApp
                 </p>
               </div>
-              <Phone className="h-7 w-7" aria-hidden />
+
+              <Phone className="h-7 w-7 shrink-0" aria-hidden />
             </a>
           </div>
 
+          {/* RIGHT SIDE — NATIVE FORM */}
           <div className="lg:col-span-7">
             <Reveal delay={0.1}>
-              <div className="overflow-hidden rounded-2xl border border-[#1D254D] bg-[#0C1030] p-6 shadow-xl sm:p-8">
-                <div className="mb-7">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#FF5A36]">
+              <div className="overflow-hidden rounded-2xl border border-[#1D254D] bg-[#0C1030] p-5 shadow-xl sm:p-6">
+
+                <div className="mb-5">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.23em] text-[#FF5A36]">
                     LET'S BUILD YOUR GROWTH
                   </p>
-                  <h2 className="mt-2 font-heading text-2xl text-white sm:text-3xl">
+
+                  <h2 className="mt-1.5 font-heading text-2xl text-white">
                     Request a free consultation
                   </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#AAB1CB]">
-                    Share a few details. Our team will review your requirements
-                    and get back to you within one business day.
+
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#AAB1CB]">
+                    Share your requirements and our team will get back to you
+                    within one business day.
                   </p>
                 </div>
 
-                <form onSubmit={submit} className="space-y-5">
-                  <div className="grid gap-5 sm:grid-cols-2">
+                <form onSubmit={submit} className="space-y-3">
+
+                  {/* NAME AND BUSINESS */}
+                  <div className="grid gap-3 sm:grid-cols-2">
                     <label className={LABEL}>
                       Full name *
-                      <input required minLength={2} maxLength={120} autoComplete="name"
-                        value={form.name} onChange={(e) => update("name", e.target.value)}
-                        placeholder="Your name" className={FIELD} />
+                      <input
+                        required
+                        minLength={2}
+                        maxLength={120}
+                        autoComplete="name"
+                        value={form.name}
+                        onChange={(e) => update("name", e.target.value)}
+                        placeholder="Your name"
+                        className={FIELD}
+                      />
                     </label>
 
                     <label className={LABEL}>
                       Business / company
-                      <input maxLength={160} autoComplete="organization"
-                        value={form.business} onChange={(e) => update("business", e.target.value)}
-                        placeholder="Company name (optional)" className={FIELD} />
+                      <input
+                        maxLength={160}
+                        autoComplete="organization"
+                        value={form.business}
+                        onChange={(e) => update("business", e.target.value)}
+                        placeholder="Company name (optional)"
+                        className={FIELD}
+                      />
                     </label>
 
+                    {/* EMAIL AND PHONE */}
                     <label className={LABEL}>
                       Business email *
-                      <input required type="email" maxLength={254} autoComplete="email"
-                        value={form.email} onChange={(e) => update("email", e.target.value)}
-                        placeholder="you@company.com" className={FIELD} />
+                      <input
+                        required
+                        type="email"
+                        maxLength={254}
+                        autoComplete="email"
+                        value={form.email}
+                        onChange={(e) => update("email", e.target.value)}
+                        placeholder="you@company.com"
+                        className={FIELD}
+                      />
                     </label>
 
                     <label className={LABEL}>
                       Phone / WhatsApp *
-                      <input required type="tel" minLength={7} maxLength={40} autoComplete="tel"
-                        value={form.phone} onChange={(e) => update("phone", e.target.value)}
-                        placeholder="+91 98765 43210" className={FIELD} />
+                      <input
+                        required
+                        type="tel"
+                        minLength={7}
+                        maxLength={40}
+                        autoComplete="tel"
+                        value={form.phone}
+                        onChange={(e) => update("phone", e.target.value)}
+                        placeholder="+91 98765 43210"
+                        className={FIELD}
+                      />
+                    </label>
+
+                    {/* WEBSITE AND BUDGET */}
+                    <label className={LABEL}>
+                      Website (optional)
+                      <input
+                        type="url"
+                        maxLength={300}
+                        autoComplete="url"
+                        value={form.website}
+                        onChange={(e) => update("website", e.target.value)}
+                        placeholder="https://yourwebsite.com"
+                        className={FIELD}
+                      />
+                    </label>
+
+                    <label className={LABEL}>
+                      Monthly marketing budget
+                      <select
+                        value={form.budget}
+                        onChange={(e) => update("budget", e.target.value)}
+                        className={FIELD}
+                      >
+                        <option value="" className="bg-[#0C1030]">
+                          Select a range (optional)
+                        </option>
+                        {BUDGETS.map((budget) => (
+                          <option
+                            key={budget}
+                            value={budget}
+                            className="bg-[#0C1030]"
+                          >
+                            {budget}
+                          </option>
+                        ))}
+                      </select>
                     </label>
                   </div>
 
-                  <label className={LABEL}>
-                    Website (optional)
-                    <input type="url" maxLength={300} autoComplete="url"
-                      value={form.website} onChange={(e) => update("website", e.target.value)}
-                      placeholder="https://yourwebsite.com" className={FIELD} />
-                  </label>
-
+                  {/* SERVICES */}
                   <fieldset>
-                    <legend className={LABEL}>Which services are you interested in?</legend>
-                    <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                    <legend className={LABEL}>
+                      Which services are you interested in?
+                    </legend>
+
+                    <div className="mt-2 grid gap-x-3 gap-y-2 sm:grid-cols-2">
                       {SERVICES.map((service) => (
-                        <label key={service} className="flex cursor-pointer items-center gap-3 text-sm text-[#D7DCEF]">
-                          <input type="checkbox"
+                        <label
+                          key={service}
+                          className="flex cursor-pointer items-center gap-2 text-xs text-[#D7DCEF]"
+                        >
+                          <input
+                            type="checkbox"
                             checked={form.services.includes(service)}
                             onChange={() => toggleService(service)}
-                            className="h-4 w-4 accent-[#FF5A36]" />
+                            className="h-4 w-4 shrink-0 accent-[#FF5A36]"
+                          />
                           {service}
                         </label>
                       ))}
                     </div>
                   </fieldset>
 
-                  <label className={LABEL}>
-                    Monthly marketing budget (optional)
-                    <select value={form.budget} onChange={(e) => update("budget", e.target.value)} className={FIELD}>
-                      <option value="" className="bg-[#0C1030]">Select a range (optional)</option>
-                      {BUDGETS.map((budget) => (
-                        <option key={budget} value={budget} className="bg-[#0C1030]">{budget}</option>
-                      ))}
-                    </select>
-                  </label>
-
+                  {/* GOALS */}
                   <label className={LABEL}>
                     Tell us about your goals / requirements *
-                    <textarea required minLength={10} maxLength={4000} rows={5}
-                      value={form.goals} onChange={(e) => update("goals", e.target.value)}
+                    <textarea
+                      required
+                      minLength={10}
+                      maxLength={4000}
+                      rows={3}
+                      value={form.goals}
+                      onChange={(e) => update("goals", e.target.value)}
                       placeholder="What are you looking to achieve? Tell us about your business and current challenges."
-                      className={`${FIELD} resize-y`} />
+                      className={`${FIELD} resize-y`}
+                    />
                   </label>
 
                   {error && (
-                    <p role="alert" data-testid="contact-form-error"
-                      className="rounded-lg border border-[#FF5A36]/30 bg-[#FF5A36]/10 px-4 py-3 text-sm text-[#FF9A83]">
+                    <p
+                      role="alert"
+                      data-testid="contact-form-error"
+                      className="rounded-lg border border-[#FF5A36]/30 bg-[#FF5A36]/10 px-4 py-3 text-sm text-[#FF9A83]"
+                    >
                       {error}
                     </p>
                   )}
 
-                  <button type="submit" disabled={sending} data-testid="contact-form-submit"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#FF5A36] px-6 py-4 text-sm font-semibold text-white transition-colors hover:bg-[#FF3E14] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto">
+                  <button
+                    type="submit"
+                    disabled={sending}
+                    data-testid="contact-form-submit"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#FF5A36] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#FF3E14] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                  >
                     {sending ? (
-                      <><Loader2 className="h-4 w-4 animate-spin" /> Sending request…</>
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        Sending request…
+                      </>
                     ) : (
-                      <>Send consultation request <Send className="h-4 w-4" /></>
+                      <>
+                        Send consultation request
+                        <Send className="h-4 w-4" />
+                      </>
                     )}
                   </button>
 
-                  <p className="text-xs leading-relaxed text-[#7F88AA]">
-                    Your details are used only to respond to your enquiry. We do not sell your information.
+                  <p className="text-[10px] leading-relaxed text-[#7F88AA]">
+                    Your details are used only to respond to your enquiry. We do
+                    not sell your information.
                   </p>
                 </form>
               </div>
